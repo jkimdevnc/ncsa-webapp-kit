@@ -24,7 +24,8 @@ A project with a good reason to use Postgres or Vue should still get that shape.
 | `test_runners` | pytest + fakeredis; Vitest + React Testing Library; Playwright | Jest, Cypress | 3 |
 | `container` | multi-stage Dockerfiles (uv, Node), Caddy for static files + `/api` proxy, non-root | nginx | 13 |
 | `registry` | GHCR (`ghcr.io/<owner>`) | Harbor | 14 |
-| `deploy` | Kustomize; OrbStack k8s, then NCSA (Traefik, letsencrypt) | Helm, Argo CD, another cluster | 15 |
+| `local_runtime` | Rancher Desktop with the dockerd (moby) engine: Docker + Compose, and k3s for Stage 2 | OrbStack; Docker Desktop, Colima or Podman (Compose only), with kind or k3d for Stage 2 | 0 |
+| `deploy` | Kustomize; the local cluster (`local_k8s_context`), then NCSA (Traefik, letsencrypt) | Helm, Argo CD, another cluster | 15 |
 | `ci` | GitHub Actions | GitLab CI | 1b |
 | `owner` / naming | the user's gh account; `<slug>-prototype` | an org (e.g. `ncsa`), another naming scheme | 1 |
 

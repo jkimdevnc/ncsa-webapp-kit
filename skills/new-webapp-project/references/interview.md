@@ -11,15 +11,12 @@ many files and tests. Stack choices can still change later, just before the step
 | Key | Question | Default |
 |---|---|---|
 | `slug` | Short lowercase name, used in images, namespaces and keys | none (asked) |
-| `title` | Display name | the slug, upper-cased |
+| `title` | Display name | the slug in title case (`webapp-kit-test` → `WebappKitTest`) |
 | `description` | One line: what the app does | none (asked) |
 | `entity` | What one record of entered data is called (Mosaic-Forensic: "Workup") | `Case` |
 | `owner` | GitHub owner of the repo and images: the user's account or an org | the active `gh` user. When trying the skill out: the user's throwaway org |
 | `repo` | Repo name | `<slug>-prototype` |
 | `folder` | Local folder for the new repo | next to the current folder, named `<repo>` |
-
-**Naming note** (say it when asking for the slug): at NCSA, avoid a plain "mosaic" name for new projects. Prefer
-something distinct, such as `mosaic-msu`, or a name of the project's own.
 
 **Check the owner and repo:** `gh repo view <owner>/<repo>` must fail with "not found". Never reuse an existing repo.
 
@@ -60,10 +57,18 @@ The user can also swap later, before the step that uses an item. Record every ch
 | `kubeconfig` / `kube_context` | `~/.kube/ncsa-visual-analytics.yaml` / `visual-analytics` |
 | `pull_secret` | `ghcr-pull` |
 | `entrypoint` / `cert_resolver` | `websecure` / `letsencrypt` |
-| `local_k8s_port` | `8082`: the local port for the OrbStack cluster (Step 15). It must be free, and Mosaic-Forensic's cluster uses `8081`. |
+| `local_runtime` | `rancher-desktop`: the local Docker and Kubernetes app (Step 0, Step 15). The other choice is `orbstack`. |
+| `local_k8s_context` | from `local_runtime`: `rancher-desktop` or `orbstack`, the kubectl context of the local cluster (Step 15) |
+| `local_k8s_port` | `8082`: the local port for the local cluster (Step 15). It must be free, and Mosaic-Forensic's cluster uses `8081`. |
 
 These are the NCSA defaults, and all of them can be overridden. They matter only from Step 14 on, so the user can
 leave them as they are and change them before Step 14. Step 15 checks that `local_k8s_port` is free.
+
+**`local_runtime` is the exception:** ask it with Round 4, because Step 0 installs it. Rancher Desktop is the default
+because it is free and open source, and its Kubernetes (k3s) comes with Traefik, as NCSA's cluster does. OrbStack is
+kept for machines that already use it. Either way, the generated Makefile reads the context from `K8S_CONTEXT` (default
+`local_k8s_context`), so a project can switch later with `make k8s-up K8S_CONTEXT=orbstack`, or with `export K8S_CONTEXT=orbstack` in the
+shell (the Makefile does not read `.env`).
 
 ## `project.yaml` shape
 
@@ -91,6 +96,6 @@ python: "3.15"
 node: "26"
 deploy: {namespace: webapp-kit-test-staging, host: webapp-kit-test.staging.platform.visari.org,
          kubeconfig: ~/.kube/ncsa-visual-analytics.yaml, kube_context: visual-analytics, pull_secret: ghcr-pull, entrypoint: websecure, cert_resolver: letsencrypt,
-         local_k8s_port: 8082}
+         local_runtime: rancher-desktop, local_k8s_context: rancher-desktop, local_k8s_port: 8082}
 swaps: []         # one entry per swap: {item, from, to, step, adr}
 ```

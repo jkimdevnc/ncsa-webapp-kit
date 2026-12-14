@@ -1,6 +1,6 @@
 ---
 name: new-webapp-project
-description: Start a new NCSA-style web app prototype using the NCSA web app framework recipe (FastAPI + Redis + React/Vite with a typed OpenAPI client, pytest/Vitest/Playwright, CI, Docker Compose, multi-arch images, Kubernetes on OrbStack and NCSA staging), built step by step with one plan, branch, PR and tag per step, and any stack component swappable. Use this whenever the user wants to start, scaffold, bootstrap or set up a new project "like Mosaic-Forensic" (formerly MOSAIC), a new prototype with the same framework, or asks to resume building such a project, even if they don't name the framework or the skill.
+description: Start a new NCSA-style web app prototype using the NCSA web app framework recipe (FastAPI + Redis + React/Vite with a typed OpenAPI client, pytest/Vitest/Playwright, CI, Docker Compose, multi-arch images, Kubernetes on Rancher Desktop or OrbStack, and NCSA staging), built step by step with one plan, branch, PR and tag per step, and any stack component swappable. Use this whenever the user wants to start, scaffold, bootstrap or set up a new project "like Mosaic-Forensic" (formerly MOSAIC), a new prototype with the same framework, or asks to resume building such a project, even if they don't name the framework or the skill.
 ---
 
 # New web app project (the NCSA web app framework recipe)
@@ -153,14 +153,15 @@ kit (ROADMAP item a).
 
 Besides the stop at the end of every step, stop for the things only the user can do or decide:
 
-- **Installing tools (Step 0).** Ask before each install.
+- **Installing tools (Step 0).** Ask before each install. The user installs the local runtime app (Rancher Desktop by
+  default) and chooses its settings; print them.
 - **`gh auth` problems.** The user switches accounts with `gh auth switch -u <account>`.
 - **Creating the GitHub repo (Step 1).** It is an outward action, so get an explicit OK first.
-- **Turning on Kubernetes in OrbStack (Step 15).**
+- **Turning on Kubernetes in Rancher Desktop or OrbStack (Step 15).**
 - **NCSA access (Step 16):**
   - creating the namespace;
   - the `<pull_secret>` docker-registry secret, made with the user's own token that has only `read:packages`;
-  - the kubeconfig downloaded from Rancher.
+  - the kubeconfig downloaded from NCSA's Rancher web UI (not Rancher Desktop).
 
   Print the exact commands for these. The user runs them, because they involve credentials. Never handle tokens
   yourself.
