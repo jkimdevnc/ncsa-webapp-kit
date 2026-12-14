@@ -19,8 +19,9 @@ replicas share storage instead of keeping state of their own.
   Compose (`8080`) nor with other local clusters. Mosaic-Forensic's own cluster already uses `8081`, which is why the
   `webapp-kit-test` try-it had to move to `8082`.
 - Every kubectl command names the local context explicitly, so nothing touches another cluster. The context comes
-  from one Makefile setting, `K8S_CONTEXT ?= <local_k8s_context>` (documented in `.env.example`), so the project can
-  run on the other app with `make k8s-up K8S_CONTEXT=orbstack` (or `rancher-desktop`). No context name is written
+  from one Makefile setting, `K8S_CONTEXT ?= <local_k8s_context>`, exported so `make doctor` sees it too (documented
+  in `.env.example`, with a note that the Makefile does not read `.env`). The project can run on the other app with
+  `make k8s-up K8S_CONTEXT=orbstack` (or `rancher-desktop`), or with `export K8S_CONTEXT=...` in the shell. No context name is written
   anywhere else.
 - Make targets: `k8s-up` (build, apply, restart so new images are used, wait for rollout), `k8s-down` (delete the
   namespace), `test-e2e-k8s` (the E2E suite on the local URL, one worker, with the restart command and the kubectl

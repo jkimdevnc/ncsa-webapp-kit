@@ -67,7 +67,8 @@ leave them as they are and change them before Step 14. Step 15 checks that `loca
 **`local_runtime` is the exception:** ask it with Round 4, because Step 0 installs it. Rancher Desktop is the default
 because it is free and open source, and its Kubernetes (k3s) comes with Traefik, as NCSA's cluster does. OrbStack is
 kept for machines that already use it. Either way, the generated Makefile reads the context from `K8S_CONTEXT` (default
-`local_k8s_context`), so a project can switch later with `make k8s-up K8S_CONTEXT=orbstack` or a line in `.env`.
+`local_k8s_context`), so a project can switch later with `make k8s-up K8S_CONTEXT=orbstack`, or with `export K8S_CONTEXT=orbstack` in the
+shell (the Makefile does not read `.env`).
 
 ## `project.yaml` shape
 
