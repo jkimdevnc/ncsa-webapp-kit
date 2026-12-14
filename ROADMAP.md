@@ -45,6 +45,10 @@ item off with the date and the PR.
       Why: teammates who use other assistants then get the same rules.
 - [ ] **j. The plugin and marketplace, when the user decides to share.**
       Why: packaging is only needed once others install it.
+- [ ] **k. Mosaic-Forensic: Rancher Desktop as the default local runtime, OrbStack kept as an option.** Only after the
+      kit's Rancher Desktop path passed its try-it (both runtimes, on the `boneage-prototype` try-it project). Done by a
+      Mosaic-Forensic session, not from here: a `K8S_CONTEXT` setting in its Makefile and doctor, docs and an ADR.
+      Why: one local runtime across the kit and the app, without breaking machines that use OrbStack.
 
 ---
 
@@ -116,7 +120,7 @@ These were worked out while planning, in `~/.claude/plans/mosaic-framework-skill
 - Full and swapped evals (all defaults, Postgres, shadcn) only after the user confirms the direction. They are capped
   at three full runs, plus at most one rerun each.
 - Partial runs start from a repo made at `step-(N-1)`.
-- Everything runs on local OrbStack only, in a throwaway org.
+- Everything runs on the local cluster only (Rancher Desktop or OrbStack), in a throwaway org.
 - `dev/eval_cleanup.py` lists eval repos, GHCR images and namespaces, and deletes them only with `--confirm` after the
   user's OK. The user adds `delete:packages` to their token themselves.
 

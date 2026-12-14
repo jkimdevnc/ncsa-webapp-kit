@@ -40,9 +40,9 @@ Claude Code skills. The repo is private, so you need access to `jkimdevnc/ncsa-w
    - the GitHub CLI `gh`, for the login in the next step.
 
    **You don't need to install anything else first.** The skill's Step 0 checks the rest of the tool chain: `uv`,
-   Node 26, and OrbStack or Docker (OrbStack is needed for the Kubernetes steps). For anything missing, Claude
-   proposes the install command and runs it once you approve. A few installs, such as the OrbStack app, may ask for
-   your password or a click, and Claude tells you when.
+   Node 26, and a local Docker and Kubernetes app: Rancher Desktop by default (with its dockerd engine), or OrbStack
+   if you already use it. For anything missing, Claude proposes the install command and runs it once you approve. A
+   few installs, such as the Rancher Desktop app, may ask for your password or a click, and Claude tells you when.
 2. **Log in to GitHub** with an account that can see this repo:
 
    ```bash
@@ -101,7 +101,7 @@ Claude Code skills. The repo is private, so you need access to `jkimdevnc/ncsa-w
     3. asks whether to **rename the branch `_DONE`, delete it, or keep it**.
 13. **Do the steps only you can do** when it asks:
     - installing tools and `gh auth switch`;
-    - turning on Kubernetes in OrbStack (Step 15);
+    - choosing Rancher Desktop's settings (Step 0) and turning on its Kubernetes, or OrbStack's (Step 15);
     - for NCSA (Step 16): the namespace, the pull secret made with your own token, and the kubeconfig. The skill
       prints the commands, and you run them.
 14. **Stop and resume any time.** Progress is saved in `.framework/state.json`. Open Claude Code in the project

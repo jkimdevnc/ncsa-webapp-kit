@@ -24,7 +24,7 @@ It also confuses the next reader.
 | `mosaic-backend`, `mosaic-frontend` | `<slug>-backend`, `<slug>-frontend` | `pyproject.toml`, `package.json` |
 | `mosaic-api`, `mosaic-web` | `<slug>-api`, `<slug>-web` | Compose, `images.yml`, k8s manifests, Makefile |
 | `jkimdevnc` (gh account, GHCR owner) | `<owner>` | `images.yml`, the ncsa overlay, README, doctor |
-| `mosaic` (OrbStack namespace) | `<slug>` | the local overlay, Makefile |
+| `mosaic` (the local cluster's namespace) | `<slug>` | the local overlay, Makefile |
 | `mosaic-staging` | `<namespace>` | the ncsa overlay, Makefile, doctor, `deploy-ncsa.md` |
 | `mosaic.staging.platform.visari.org` | `<host>` | the ncsa Ingress, Makefile, README, docs |
 | `visual-analytics`, `~/.kube/ncsa-visual-analytics.yaml` | `<kube_context>`, `<kubeconfig>` | Makefile, doctor, docs |
@@ -81,4 +81,4 @@ a real leftover. Say what you found in the step's summary.
 on purpose. Two kinds of remaining hits are fine, as long as you say so in the summary:
 - plan files or docs that mention Mosaic-Forensic (or MOSAIC, in older notes) as the source of a decision (for example "Mosaic-Forensic added this in a later
   review");
-- notes about sharing OrbStack with Mosaic-Forensic's cluster.
+- notes about sharing a local cluster (Rancher Desktop or OrbStack) with Mosaic-Forensic's cluster.
