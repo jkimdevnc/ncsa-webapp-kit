@@ -22,6 +22,21 @@ branch, PR or tag.
 4. `node --version` prints the expected major version.
 5. `gh auth status` shows a login with `<owner>` (or an account that can create repos under `<owner>`).
 6. If Stage 2 is planned on a local cluster: the cluster can be enabled later (no need to enable it now).
+7. With Rancher Desktop: `docker context show` prints `rancher-desktop`, and `docker info --format '{{.Name}}'`
+   answers (the dockerd engine, not containerd). With containerd, `docker` itself is missing.
+
+## The local runtime (`local_runtime` in `project.yaml`)
+
+**Rancher Desktop (the default).** The user installs it, for example with `brew install --cask rancher` or from
+rancherdesktop.io, and it may ask for their password. Print these settings for them to choose in its Preferences:
+- **Container Engine: dockerd (moby).** This matters: with moby, k3s sees the images `docker compose build` makes,
+  and Step 15's `imagePullPolicy: Never` depends on that. With containerd, those images are invisible to the cluster.
+- **Kubernetes: off for now.** Step 15 turns it on.
+- Quit OrbStack or Docker Desktop if they run. They compete for the Docker socket and for ports.
+
+**OrbStack (the option).** Install the app; its Docker works at once, and its Kubernetes is turned on in Step 15.
+
+Either way the `docker` command talks to the chosen app through its Docker context, so later steps don't change.
 
 No tests are added: this step has no features. From Step 1 on, `make doctor` re-checks all of these tools.
 
@@ -32,16 +47,24 @@ installed. Playwright's browser waited for Step 10.
 
 Reference: reference/step-00/ (plan.md only; changes.txt is empty because no files changed).
 
-Adapt: the account name (Mosaic-Forensic used its own GitHub account), the Node major version, and the machine's
-architecture. If the machine is not arm64, the "build for both architectures" rule still holds for later steps.
+Adapt: the account name (Mosaic-Forensic used its own GitHub account), the Node major version, the machine's
+architecture, and the runtime: a new project installs `local_runtime` (Rancher Desktop by default) instead of
+OrbStack. If the machine is not arm64, the "build for both architectures" rule still holds for later steps.
+
+Multi-arch builds on the Mac: OrbStack runs amd64 builds with Rosetta. If a later `make images` fails on Rancher
+Desktop with an exec-format error, its VM needs amd64 emulation: say so, and point to Rancher Desktop's
+Preferences → Virtual Machine (Rosetta, with the VZ VM type) before changing anything. CI builds the real images either
+way.
 
 ## Swap notes
 Depends on: backend, container/web server (runtime only), frontend (Node), deploy target, CI (`gh`), owner/naming.
 
 - **Backend not Python:** replace `uv` with that language's tool chain (Node + npm/pnpm, Go, JDK + Gradle). The
   doctor checks in Step 1 follow.
-- **Docker Desktop, Colima or Podman instead of OrbStack:** fine, as long as `docker compose` works and multi-arch
-  builds (`docker buildx`) are possible. For Stage 2, pick a local cluster (kind, k3d, Docker Desktop's Kubernetes).
+- **OrbStack instead of Rancher Desktop:** set `local_runtime: orbstack`. Nothing else changes until Step 15, which
+  uses the `orbstack` context.
+- **Docker Desktop, Colima or Podman instead:** fine, as long as `docker compose` works and multi-arch builds
+  (`docker buildx`) are possible. For Stage 2, pick a local cluster (kind, k3d, Docker Desktop's Kubernetes).
 - **Deploy target is not Kubernetes:** skip the local-cluster note.
 - **Repo on another host (GitLab):** replace `gh` with that host's CLI; later CI steps change accordingly.
 
