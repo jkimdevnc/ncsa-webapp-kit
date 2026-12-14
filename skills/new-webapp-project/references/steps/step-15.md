@@ -23,8 +23,8 @@ replicas share storage instead of keeping state of their own.
   in `.env.example`, with a note that the Makefile does not read `.env`). The project can run on the other app with
   `make k8s-up K8S_CONTEXT=orbstack` (or `rancher-desktop`), or with `export K8S_CONTEXT=...` in the shell. `make help` ends
   with a short note on `K8S_CONTEXT`: its current value, the two choices (`rancher-desktop`, the default, and
-  `orbstack`), an example, and that the Makefile does not read `.env`. No context name is written
-  anywhere else.
+  `orbstack`), an example, and that the Makefile does not read `.env`. Apart from
+  that note, no context name is written anywhere else.
 - Make targets: `k8s-up` (build, apply, restart so new images are used, wait for rollout), `k8s-down` (delete the
   namespace), `test-e2e-k8s` (the E2E suite on the local URL, one worker, with the restart command and the kubectl
   prefix set).
